@@ -1,27 +1,21 @@
 # Agent instructions
 
-This repository holds conventions, templates and tools for software development processes that are not tied to any one system. Start with [README.md](README.md); each directory has its own `README.md` saying what is in it and how to use it. Other repositories copy or link to what is here, so a file that moves or is renamed breaks links elsewhere: read the folder's `.dev/contracts.json` before moving anything.
+This repository holds conventions, templates and tools for software development processes that are not tied to any one system. Start with [README.md](README.md); each directory has its own `README.md` saying what is in it and how to use it. Other repositories copy or link to what is here, so a file that moves or is renamed breaks links elsewhere: read the area's `contracts` document in the zspace (for the deployable documentation, `.zazzcat-com/parts/project-management/deployable-documentation/contracts.json`) before moving anything.
 
-## Architecture diagrams and knowledge files
+## The zspace: this repository's description of itself
 
-Each maintained folder documents itself in a `.dev/` directory next to it, as JSON following the skills in `Meta/Agents/Skills/` and the knowledge catalogue in `Meta/Agents/Knowledge/` (human-assisted software development). Read a folder's `.dev` files before changing it. `populate-dev` decides what a folder needs.
+Each folder documents itself in this repository's zspace, `.zazzcat-com/zspace.json`, in the directory form: one document per file, at `.zazzcat-com/parts/<area>/<id>.json` (the root area's files are directly in `parts/`). The areas are the root (`.`), `project-management` and `project-management/deployable-documentation`. The format is [the zspace metadata standard](https://github.com/david-brandt-the-icelander/cyberspace-explorer/blob/main/docs/standard/zspace-metadata-standard.md); its schemas and checker are copied in `Meta/Agents/Zspace/`. Read an area's documents before changing it. `populate-dev` in `Meta/Agents/Skills/` decides what a folder needs.
 
-The folders here hold Markdown documents and templates, not code, so the only diagram is the root's:
+The folders here hold Markdown documents and templates, not code, so the only diagram is the root's `component`. Give another folder one only when it becomes a cohesive capability, adapter, boundary or subsystem; use the class, state or deployment diagram if a folder comes to declare more than one class, implement a state machine or hold something deployed on its own. No area has a behavior view (`use-case`, `user-journey`, `capability`, `feature`, `operation`), because no code is behind them; do not turn the documents' prose into diagrams or views. What the areas get is knowledge documents, written with `describe-knowledge`:
 
-- `describe-component-diagram`: the repository root, whose parts are `project-management`, `Meta/Agents` and the human-assisted-software-development repository they relate to. Give another folder one only when it becomes a cohesive capability, adapter, boundary or subsystem.
-- `describe-class-diagram`, `describe-state-diagram`, `describe-deployment-diagram`: no folder. Use them if a folder comes to declare more than one class (the class diagram), implement a state machine (one `<Identifier>.state-diagram.json` per machine, named after its class) or hold something deployed on its own (the deployment diagram).
+- the root: `area`, `vision`, `references` and `decisions`, beside its `component`;
+- `project-management`: `area`;
+- `project-management/deployable-documentation`: `area`, `glossary`, `contracts`, `references`, `decisions` and `backlog`.
 
-No folder has a behavior view (`describe-use-case`, `describe-user-journey`, `describe-capability`, `describe-feature`, `describe-operation`), because no code is behind them; do not turn the documents' prose into diagrams or views. What the folders get is knowledge files, written with `describe-knowledge`:
-
-- the root: `folder`, `vision`, `references` and `decisions`, beside its component diagram;
-- `project-management`: `folder`;
-- `project-management/deployable-documentation`: `folder`, `glossary`, `contracts`, `references`, `decisions` and `backlog`.
-
-Wanted work is a `backlog` item in the folder that will own it, and a question only the owner can answer is a `decisions` record with `status: open`. Every actor a use case, journey or diagram names would have a file in `Actors/` at the repository root, written with `describe-actor`; none does today, so there is no `Actors/`. Update the `.dev` files in the same commit as the documents they describe, and delete one that stops applying. Before finishing, run both validators from the repository root, with the `jsonschema` package installed:
+Wanted work is a `backlog` record in the area that will own it, and a question only the owner can answer is a `decisions` record with `status: open`. Actors are records of the root's `actor` view, which other documents refer to (`.#actor/<name>`); none exists today, so there is no `actor` document. References are `<area>#<document>[/<record>]`; a path to this repository's own files is a locator. Your own fields are `x-<id>-<name>`; nothing else outside the standard's names is allowed. Update the zspace in the same commit as the documents it describes, and delete a document that stops applying. Before finishing, run the checker from the repository root, with the `jsonschema` package installed:
 
 ```bash
-python3 Meta/Agents/Skills/validate_diagrams.py
-python3 Meta/Agents/Knowledge/validate_knowledge.py
+python3 Meta/Agents/Zspace/check.py .zazzcat-com/zspace.json
 ```
 
-The skills and the catalogue come from <https://github.com/david-brandt-the-icelander/human-assisted-software-development> (`Agents/Skills` and `Agents/Knowledge`). Change them there and copy them here, so there is one version.
+The skills, the catalogue, the fictional example and the checker in `Meta/Agents/` come from <https://github.com/david-brandt-the-icelander/human-assisted-software-development> (`Agents/Skills`, `Agents/Knowledge`, `Agents/Examples`, `Agents/Zspace`). Change them there and copy them here, so there is one version.

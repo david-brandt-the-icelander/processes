@@ -1,0 +1,58 @@
+{
+  "kind": "area",
+  "title": "processes",
+  "entities": [
+    {
+      "id": "folder",
+      "title": "processes",
+      "summary": "Conventions, templates and tools for software development processes in general, not tied to any one system, written down so that agents as well as people follow them.",
+      "purpose": "The repository root holds the conventions in project-management/, the skills and knowledge catalogue its zspace follows in Meta/Agents/, and the README a reader starts from. Each convention is meant to be copied into, or linked from, another repository.",
+      "boundaries": [
+        "Nothing here is built, run or deployed: the folders hold Markdown documents and templates, and Meta/Agents holds the checker the zspace is validated with.",
+        "Meta/Agents holds copies of Agents/Skills, Agents/Knowledge, Agents/Examples and Agents/Zspace in the human-assisted-software-development repository, changed there and copied here.",
+        "The agent skills and the page that draws a zspace used to live here and now live in other repositories; the README links to them."
+      ],
+      "evidenceStatus": "source-verified",
+      "sources": [
+        {
+          "path": "README.md",
+          "symbol": "Layout"
+        },
+        {
+          "path": "README.md",
+          "symbol": "Related repositories"
+        },
+        {
+          "path": "README.md",
+          "symbol": "Using these"
+        },
+        {
+          "path": "AGENTS.md",
+          "symbol": "Architecture diagrams and knowledge files"
+        }
+      ],
+      "links": [
+        {
+          "path": "README.md",
+          "label": "README"
+        },
+        {
+          "path": "AGENTS.md",
+          "label": "Agent instructions"
+        },
+        {
+          "path": ".#component",
+          "label": "The repository's parts"
+        },
+        {
+          "path": ".#vision",
+          "label": "Why the repository exists"
+        },
+        {
+          "path": ".#decisions",
+          "label": "What moved out, and why"
+        }
+      ]
+    }
+  ]
+}
