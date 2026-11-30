@@ -4,11 +4,11 @@
   "entities": [
     {
       "id": "requirements-and-architecture-point-at-dev",
-      "title": "In a HASD repository, requirements and architecture point at the .dev folders",
-      "summary": "requirements.md and architecture.md keep only what has no folder of their own, and point at the .dev records for capabilities, features, use cases, intended work and technical debt.",
+      "title": "In a HASD repository, requirements and architecture point at the zspace",
+      "summary": "requirements.md and architecture.md keep only what the repository's zspace does not hold, and point at its records for capabilities, features, use cases, intended work and technical debt.",
       "status": "accepted",
-      "context": "The templates carried knowledge-driven development's marks. A repository that follows human-assisted software development keeps the same facts in .dev folders next to the code.",
-      "decision": "requirements.md says where the .dev records are and keeps what is out of scope and the open questions; architecture.md's known debt links to the debt records in the folders they concern; the README says so in step 4 of \"Using the templates\".",
+      "context": "The templates carried knowledge-driven development's marks. A repository that follows human-assisted software development keeps the same facts in its zspace.",
+      "decision": "requirements.md says where the zspace's records are and keeps what is out of scope and the open questions; architecture.md's known debt links to the debt records in the areas they concern, and its overview may point at the zspace's diagrams; the README says so in step 4 of \"Using the templates\".",
       "decidedBy": "Owner",
       "decidedOn": "2026-11-10",
       "origin": {
@@ -36,28 +36,33 @@
         {
           "ref": ".#decisions/retire-knowledge-driven-development",
           "relation": "part-of"
+        },
+        {
+          "ref": ".#decisions/describe-in-a-zspace",
+          "relation": "relates-to"
         }
-      ]
+      ],
+      "details": "Decided when HASD repositories kept these records in `.dev` folders, which is why the id says `dev`; the templates were reworded to the zspace in commit f7a0293 ([the move](.#decisions/describe-in-a-zspace)). The id is kept so references do not break."
     },
     {
       "id": "other-ten-documents-in-hasd-repositories",
       "title": "What the other ten documents become in a HASD repository",
       "summary": "Whether a repository that follows human-assisted software development still writes the other ten documents in Documentation/, or points them at the knowledge files that hold the same facts.",
       "status": "open",
-      "context": "The README's step 4 makes only requirements.md and architecture.md point at the .dev folders, and the AGENTS.md section it asks adopters to add says every deployable carries all twelve files. Human-assisted software development's knowledge catalogue maps every one of the twelve to a kind kept in .dev (business-plan.md to vision, stakeholders.md to stakeholders, risk-assessment.md to risks, deployment.md to delivery, cicd.md to pipeline, operations.md to runbooks and limitations, and so on), and its rule is one owner per fact. A HASD repository that follows both would hold, for example, its shutdown criteria in business-plan.md and in a vision record. The documents do not say which one owns the fact.",
+      "context": "The README's step 4 makes only requirements.md and architecture.md point at the zspace, and the AGENTS.md section it asks adopters to add says every deployable carries all twelve files. The zspace metadata standard's knowledge kinds cover the subjects of most of the other ten (vision, stakeholders, risks, delivery, pipeline, runbooks, limitations, observability, contacts and others), and the knowledge rules copied in Meta/Agents/Knowledge say one owner per fact. A HASD repository that follows both would hold, for example, its shutdown criteria in business-plan.md and in a vision record. The documents do not say which one owns the fact.",
       "waitingOn": "Owner",
       "options": [
         {
           "title": "All twelve become pointers in a HASD repository",
-          "consequences": "Each Documentation/ file names the .dev knowledge file that holds its subject and keeps a paragraph saying what is there; step 4 and the AGENTS.md section change to say so."
+          "consequences": "Each Documentation/ file names the zspace document that holds its subject and keeps a paragraph saying what is there; step 4 and the AGENTS.md section change to say so."
         },
         {
-          "title": "Only requirements and architecture point at .dev, as now",
-          "consequences": "The other ten stay the source of truth for their subjects, and a HASD repository does not write the knowledge kinds adapted from them."
+          "title": "Only requirements and architecture point at the zspace, as now",
+          "consequences": "The other ten stay the source of truth for their subjects, and a HASD repository does not write the knowledge kinds that cover them."
         },
         {
           "title": "A HASD repository carries no Documentation/ directory",
-          "consequences": "The knowledge files replace the twelve documents; the README and the AGENTS.md section say the convention applies only to repositories that do not follow HASD."
+          "consequences": "The zspace's knowledge documents replace the twelve documents; the README and the AGENTS.md section say the convention applies only to repositories that do not follow HASD."
         }
       ],
       "origin": {
@@ -74,11 +79,15 @@
         },
         {
           "path": "Meta/Agents/Knowledge/README.md",
-          "symbol": "Where the twelve deployable documents went"
-        },
-        {
-          "path": "Meta/Agents/Knowledge/README.md",
           "symbol": "Rules"
+        }
+      ],
+      "details": "Human-assisted-software-development's knowledge README used to map each of the twelve documents to the kinds adapted from it, under \"Where the twelve deployable documents went\". That section is gone from it and from the copy in Meta/Agents/Knowledge, so the overlap is now only in the standard's catalogue; the question stands.",
+      "links": [
+        {
+          "url": "https://github.com/david-brandt-the-icelander/cyberspace-explorer/blob/main/docs/standard/zspace-metadata-standard.md",
+          "label": "The zspace metadata standard",
+          "description": "Sections 6 and 8: the knowledge kinds."
         }
       ]
     }

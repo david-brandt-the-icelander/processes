@@ -10,7 +10,7 @@
       "boundaries": [
         "Nothing here is built, run or deployed: the folders hold Markdown documents and templates, and Meta/Agents holds the checker the zspace is validated with.",
         "Meta/Agents holds copies of Agents/Skills, Agents/Knowledge, Agents/Examples and Agents/Zspace in the human-assisted-software-development repository, changed there and copied here.",
-        "The agent skills and the page that draws a zspace used to live here and now live in other repositories; the README links to them."
+        "The agent skills and the page that draws a zspace used to live here and now live in other repositories (human-assisted-software-development and the Cyberspace explorer); the README links to them."
       ],
       "evidenceStatus": "source-verified",
       "sources": [
@@ -28,7 +28,7 @@
         },
         {
           "path": "AGENTS.md",
-          "symbol": "Architecture diagrams and knowledge files"
+          "symbol": "The zspace: this repository's description of itself"
         }
       ],
       "links": [

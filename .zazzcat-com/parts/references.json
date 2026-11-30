@@ -12,9 +12,9 @@
     {
       "id": "human-assisted-software-development",
       "title": "human-assisted-software-development",
-      "summary": "Human-assisted software development (HASD): the agent skills for the zspace's diagrams and behavior views, and the catalogue of knowledge files.",
+      "summary": "Human-assisted software development (HASD): the agent skills for the zspace's diagrams, behavior views and knowledge documents, the knowledge rules, a fictional example and the zspace checker.",
       "url": "https://github.com/david-brandt-the-icelander/human-assisted-software-development",
-      "relevance": "Where Meta/Agents/Skills and Meta/Agents/Knowledge come from; change them there and copy them here (AGENTS.md)."
+      "relevance": "Where Meta/Agents/Skills, Meta/Agents/Knowledge, Meta/Agents/Examples and Meta/Agents/Zspace come from; change them there and copy them here (AGENTS.md)."
     },
     {
       "id": "cyberspace-explorer",
