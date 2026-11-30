@@ -37,14 +37,21 @@
           "url": "https://github.com/david-brandt-the-icelander/processes/pull/10",
           "label": "Pull request #10"
         }
+      ],
+      "details": "When this was decided, a HASD repository kept its records in `.dev` folders, and the templates pointed there. Since the repository moved to a zspace ([the move](.#decisions/describe-in-a-zspace)), requirements.md and architecture.md point at the repository's zspace instead; the rest of the decision stands.",
+      "relationships": [
+        {
+          "ref": ".#decisions/describe-in-a-zspace",
+          "relation": "relates-to"
+        }
       ]
     },
     {
       "id": "skills-live-in-hasd",
-      "title": "The agent skills and the .dev browser live outside processes",
-      "summary": "The describe-* skills, their schemas, examples and validator, and the page that draws .dev folders moved out of processes; processes links to them and keeps a copy of the skills only to check its own .dev files.",
+      "title": "The agent skills and the zspace browser live outside processes",
+      "summary": "The describe-* skills, with their examples and checker, and the page that draws a repository's description of itself moved out of processes; processes links to them and keeps a copy in Meta/Agents only to write and check its own zspace.",
       "status": "accepted",
-      "context": "processes held the architecture browser and the describe-* skills with their schemas, examples and validate_diagrams.py. The knowledge catalogue they belong with is in the human-assisted-software-development repository.",
+      "context": "processes held the architecture browser and the describe-* skills with their schemas, examples and validator. The knowledge catalogue they belong with is in the human-assisted-software-development repository.",
       "decision": "Move the browser and the skills to human-assisted-software-development, next to the knowledge catalogue, and link to them from the README. The browser has since moved on to its own repository, the Cyberspace explorer.",
       "decidedBy": "Owner",
       "decidedOn": "2026-11-10",
@@ -62,7 +69,7 @@
         },
         {
           "path": "AGENTS.md",
-          "symbol": "Architecture diagrams and knowledge files"
+          "symbol": "The zspace: this repository's description of itself"
         }
       ],
       "links": [
@@ -77,6 +84,57 @@
         {
           "url": "https://github.com/david-brandt-the-icelander/cyberspace-explorer",
           "label": "Cyberspace explorer"
+        }
+      ],
+      "details": "At the time the skills described `.dev` folders and the browser drew them; both now work with the zspace, and the copy in Meta/Agents was refreshed when this repository moved to one ([the move](.#decisions/describe-in-a-zspace))."
+    },
+    {
+      "id": "describe-in-a-zspace",
+      "title": "Describe the repository in a zspace instead of .dev folders",
+      "summary": "The repository's description of itself is a zspace in the directory form, .zazzcat-com/zspace.json with one document per file under .zazzcat-com/parts/, checked with the checker copied in Meta/Agents/Zspace; the .dev folders were deleted.",
+      "status": "accepted",
+      "context": "Each folder used to describe itself in a .dev folder, following the skills copied from human-assisted-software-development. Those skills now write zspace documents, following the zspace metadata standard held in the Cyberspace explorer.",
+      "decision": "Generate the zspace from the .dev files, delete the .dev folders, point AGENTS.md and the README at the zspace and its checker, refresh Meta/Agents from human-assisted-software-development, and reword the project-management templates that told adopters about .dev folders to speak of the zspace.",
+      "decidedBy": "Owner",
+      "decidedOn": "2026-11-30",
+      "origin": {
+        "kind": "document",
+        "by": "Owner",
+        "date": "2026-11-30",
+        "reference": "Commit c66e48c (pull request #12) and commit f7a0293 (pull request #13)"
+      },
+      "evidenceStatus": "source-verified",
+      "sources": [
+        {
+          "path": "AGENTS.md",
+          "symbol": "The zspace: this repository's description of itself"
+        },
+        {
+          "path": ".zazzcat-com/zspace.json"
+        },
+        {
+          "path": "Meta/Agents/Zspace/check.py",
+          "symbol": "main"
+        },
+        {
+          "path": "project-management/deployable-documentation/README.md",
+          "symbol": "Using the templates"
+        }
+      ],
+      "links": [
+        {
+          "url": "https://github.com/david-brandt-the-icelander/processes/pull/12",
+          "label": "Pull request #12"
+        },
+        {
+          "url": "https://github.com/david-brandt-the-icelander/processes/pull/13",
+          "label": "Pull request #13"
+        }
+      ],
+      "relationships": [
+        {
+          "ref": ".#references/cyberspace-explorer",
+          "relation": "relates-to"
         }
       ]
     }

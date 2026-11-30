@@ -59,6 +59,38 @@
           "symbol": "Deployable documentation"
         }
       ]
+    },
+    {
+      "id": "template-wording-from-dev",
+      "title": "Two templates still use .dev-era words for the zspace",
+      "type": "defect",
+      "status": "proposed",
+      "summary": "requirements.md says it keeps \"only what has no folder of its own\", and architecture.md calls each debt item \"a tech-debt record\"; both phrases come from the .dev convention, where each kind had its own folder and file. In a zspace, records sit in documents of an area, and debt is a backlog record of type debt.",
+      "expected": "requirements.md keeps only what the zspace does not hold; architecture.md's known debt links to the backlog records, of type debt, in the areas they concern.",
+      "observed": "requirements.md, opening comment: \"keeps only what has no folder of its own\"; architecture.md, Known debt: \"each item is a tech-debt record in the area it concerns\".",
+      "origin": {
+        "kind": "review",
+        "by": "Agent",
+        "date": "2026-11-30",
+        "description": "Found while reviewing the zspace generated from the .dev files against the repository."
+      },
+      "evidenceStatus": "source-verified",
+      "sources": [
+        {
+          "path": "project-management/deployable-documentation/requirements.md",
+          "symbol": "Requirements"
+        },
+        {
+          "path": "project-management/deployable-documentation/architecture.md",
+          "symbol": "Known debt"
+        }
+      ],
+      "relationships": [
+        {
+          "ref": ".#decisions/describe-in-a-zspace",
+          "relation": "relates-to"
+        }
+      ]
     }
   ]
 }

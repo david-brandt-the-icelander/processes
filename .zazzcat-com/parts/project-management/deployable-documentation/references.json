@@ -7,7 +7,7 @@
       "title": "human-assisted-software-development",
       "summary": "Human-assisted software development (HASD): the zspace, holding diagrams, behavior views and knowledge documents.",
       "url": "https://github.com/david-brandt-the-icelander/human-assisted-software-development",
-      "relevance": "In a repository that follows it, requirements.md and architecture.md point at the zspace rather than repeating them (README.md, step 4 of \"Using the templates\"; the opening comment of requirements.md; architecture.md, \"Known debt\"). Its knowledge catalogue maps each of the twelve documents to the kinds adapted from it."
+      "relevance": "In a repository that follows it, requirements.md and architecture.md point at the zspace rather than repeating them (README.md, step 4 of \"Using the templates\"; the opening comment of requirements.md; architecture.md, \"Context\" and \"Known debt\")."
     }
   ]
 }
