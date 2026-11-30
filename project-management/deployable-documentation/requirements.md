@@ -4,7 +4,7 @@
 
 <!-- What the deployable does, as capabilities, features and use cases, and what it is meant to do but doesn't yet.
      If the repository follows human-assisted software development (https://github.com/david-brandt-the-icelander/human-assisted-software-development),
-     the capabilities, features, use cases and intended work are described in the .dev/ folders next to the code. This file then says
+     the capabilities, features, use cases and intended work are described in the repository's zspace (`.zazzcat-com/zspace.json`). This file then says
      where they are and keeps only what has no folder of its own: what is out of scope, and the open questions. -->
 
 ## Capabilities

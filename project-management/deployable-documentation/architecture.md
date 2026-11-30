@@ -1,6 +1,6 @@
 # Architecture
 
-**Source of truth:** here. <!-- or: the .dev/ diagrams per folder; this file is the overview and the decisions. -->
+**Source of truth:** here. <!-- or: the zspace's diagrams per area; this file is the overview and the decisions. -->
 
 ## In one paragraph
 
@@ -8,7 +8,7 @@
 
 ## Context
 
-<!-- The deployable as one box, every external system it talks to, and the direction of each arrow. A diagram (JSON under .dev/, Mermaid, or an image with its source checked in) plus a table of the integrations: system, protocol, who owns it, what breaks if it is down. -->
+<!-- The deployable as one box, every external system it talks to, and the direction of each arrow. A diagram (a `component` document in the zspace, Mermaid, or an image with its source checked in) plus a table of the integrations: system, protocol, who owns it, what breaks if it is down. -->
 
 ## Components
 
@@ -31,4 +31,4 @@
 
 ## Known debt
 
-<!-- What is wrong with the architecture as built, and what it costs to leave it. Where the repository keeps .dev/ records, each item is a tech-debt record in the folder it concerns, and this list links to it. -->
+<!-- What is wrong with the architecture as built, and what it costs to leave it. Where the repository keeps a zspace, each item is a tech-debt record in the area it concerns, and this list links to it. -->
